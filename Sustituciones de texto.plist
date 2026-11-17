@@ -1116,6 +1116,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>mayuscula</string>
+		<key>shortcut</key>
+		<string>mmay</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>&gt;</string>
 		<key>shortcut</key>
 		<string>mmay</string>
