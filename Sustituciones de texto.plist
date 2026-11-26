@@ -1219,6 +1219,12 @@ mmt</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Noticiero Venevision (El Canal de Youtube)</string>
+		<key>shortcut</key>
+		<string>nno</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>2&gt;/dev/null</string>
 		<key>shortcut</key>
 		<string>nnu</string>
