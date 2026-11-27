@@ -4454,3 +4454,13 @@ function lisipall {
         fi
     done
 }
+
+
+function iina2url {
+    open -na IINA "$1" && open -na IINA "$2"
+}
+
+
+function leer_mostrar {
+    ffplay -an "$1" & say -f "$2"
+}
