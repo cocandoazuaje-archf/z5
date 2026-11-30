@@ -652,6 +652,12 @@ _ linux diploma-terminal.pd</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>Endrina Yepez</string>
+		<key>shortcut</key>
+		<string>een</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>ñ</string>
 		<key>shortcut</key>
 		<string>eene</string>
