@@ -670,6 +670,12 @@ _ linux diploma-terminal.pd</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>esgrimista</string>
+		<key>shortcut</key>
+		<string>ees</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>Español</string>
 		<key>shortcut</key>
 		<string>eesp</string>
