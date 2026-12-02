@@ -4464,3 +4464,28 @@ function iina2url {
 function leer_mostrar {
     ffplay -an "$1" & say -f "$2"
 }
+
+# ==============================================================================
+# Función: ggi_p
+# Propósito: Copia al portapapeles un mensaje predeterminado para Gigia y Puchi,
+#            o muestra la ayuda de uso si se ejecuta con '?' como parámetro.
+# Uso: ggi_p       -> Copia el mensaje al portapapeles.
+#      ggi_p '?'   -> Muestra esta explicación de uso.
+# Requisitos: 'pbcopy' disponible en macOS.
+# ==============================================================================
+function ggi_p {
+    # Si recibe '?' como primer parámetro, muestra la explicación de uso y sale
+    if [[ "$1" == "?" ]]; then
+        echo "Uso: ggi_p"
+        echo "Descripción: Copia al portapapeles el mensaje predeterminado para avisar a Puchi vía Gigia."
+        echo "Opciones:"
+        echo "  '?'   Muestra esta ayuda (usar entre comillas para evitar expansión de shell)."
+        return 0
+    fi
+
+    # Mensaje predeterminado a copiar en el portapapeles
+    local mensaje="Hola gigia cuando puedas le comentas a puchi q se asome al telegram "
+
+    # Envía el mensaje al portapapeles sin agregar saltos de línea extra
+    printf '%s' "$mensaje" | pbcopy
+}
