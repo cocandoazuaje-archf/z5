@@ -3938,49 +3938,6 @@ function mejoralon {
     return 0
 }
 
-#!/bin/bash
-
-## ==============================================================================
-## TÍTULO: Reproductor multimedia y de voz condicional (leer_mostrar)
-## ==============================================================================
-## DESCRIPCIÓN: 
-## Reproduce un archivo multimedia usando VLC en silencio y con cierre automático, 
-## o lee un archivo de texto con 'say' dependiendo del parámetro recibido.
-## ==============================================================================
-
-function leer_mostrar {
-    # Verificar si no se recibió ningún parámetro
-    if [ -z "$1" ]; then
-        echo "Uso: leer_mostrar [?|0] <archivo_vlc> <archivo_texto>"
-        echo "Usa 'leer_mostrar ?' para ver la ayuda detallada."
-        return 0
-    fi
-
-    # Validar si el parámetro es '?' o '0' (usando '=' en lugar de '==')
-    if [ "$1" = "?" ]; then
-        echo "===================================================="
-        echo " USO DE LA FUNCIÓN: leer_mostrar"
-        echo "===================================================="
-        echo " Sintaxis: leer_mostrar [0] <archivo_vlc> <archivo_texto>"
-        echo " Ejemplo:  leer_mostrar 0 pelicula.mp4 audio.txt"
-        echo "===================================================="
-        return 0
-    elif [ "$1" = "0" ]; then
-        # Desplazamos los argumentos para que $1 sea el video y $2 el texto
-        shift
-        
-        # Ejecutar VLC y say redirigiendo errores a /dev/null
-        {
-            open -a VLC --args --volume 0 --play-and-stop "$1" ; say -f "$2"
-        } 2> /dev/null
-        
-        return 0
-    else
-        echo "Error: Parámetro no válido '$1'. Use '?' para ver la ayuda." >&2
-        return 1
-    fi
-}
-
 # function vlcsay {
 #     if [ "$1" = "?" ]; then
 #         echo "Uso:  open -a VLC --args --volume 0 --play-and-stop /tmp/pelicula.mp4 ; say -f  /tmp/audio.txt"
@@ -4456,13 +4413,53 @@ function lisipall {
 }
 
 
+# function iina2url {
+#     open -na IINA "$1" && open -na IINA "$2"
+# }
+
+
+# ==============================================================================
+# Título: Abrir 2 URLs en instancias independientes de IINA
+# Descripción: Lanza dos ventanas separadas de IINA en macOS, cargando una URL
+#              en cada instancia (compatible con Zsh y Bash).
+# Uso: iina2url "URL_1" "URL_2"
+# ==============================================================================
 function iina2url {
-    open -na IINA "$1" && open -na IINA "$2"
+    # Verificar que se hayan pasado exactamente dos argumentos (URLs)
+    if [[ $# -lt 2 ]]; then
+        echo "Uso: iina2url \"URL_1\" \"URL_2\""
+        return 1
+    fi
+
+   iina "$1" && iina "$2"
 }
 
+# function leer_mostrar {
+#     ffplay -an "$1" & say -f "$2"
+# }
 
+# ==============================================================================
+# Título: Reproducir video sin audio y leer texto en voz alta
+# Descripción: Abre un video/imagen con ffplay sin sonido en segundo plano
+#              mientras el comando 'say' de macOS lee un archivo de texto.
+# Uso: leer_mostrar "<ruta_video>" "<ruta_texto.txt>"
+# ==============================================================================
 function leer_mostrar {
-    ffplay -an "$1" & say -f "$2"
+    # Verificar que se hayan pasado ambos argumentos (video y archivo de texto)
+    if [[ $# -lt 2 ]]; then
+        echo "Uso: leer_mostrar \"<ruta_video>\" \"<ruta_texto.txt>\""
+        return 1
+    fi
+
+    # Iniciar ffplay sin audio (-an) y cierre automático al terminar (-autoexit)
+    ffplay -an -autoexit "$1" >/dev/null 2>&1 &
+    local pid_video=$!
+
+    # Leer en voz alta el contenido del archivo de texto con 'say'
+    say -f "$2"
+
+    # Si 'say' termina primero, cerrar la ventana de ffplay automáticamente
+    kill "$pid_video" 2>/dev/null
 }
 
 # ==============================================================================
@@ -4489,3 +4486,5 @@ function ggi_p {
     # Envía el mensaje al portapapeles sin agregar saltos de línea extra
     printf '%s' "$mensaje" | pbcopy
 }
+
+unalias ggi_p 2>/dev/null
