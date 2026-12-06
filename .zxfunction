@@ -4488,3 +4488,47 @@ function ggi_p {
 }
 
 unalias ggi_p 2>/dev/null
+
+
+# ==============================================================================
+# Título:      Unir imagen fija (a.jpg) y audio (au.mp3) en un video MP4
+# Descripción: Crea un video compatible con reproductores y redes sociales a
+#              partir de una imagen estática y una pista de audio MP3.
+# Uso:         ffmpgjpgmp3 [archivo_salida.mp4 | ? | -h | --help]
+# ==============================================================================
+function ffmpgjpgmp3 {
+    # Si el primer argumento es '?', '-h' o '--help', muestra la ayuda y sale
+    if [[ "$1" == "?" || "$1" == "-h" || "$1" == "--help" ]]; then
+        echo "Uso: ffmpgjpgmp3 [archivo_salida.mp4]"
+        echo ""
+        echo "Combina 'a.jpg' (imagen fija) y 'au.mp3' (audio) en un video MP4."
+        echo "  - Sin argumentos: guarda como 'salida.mp4' en el directorio actual."
+        echo "  - Con nombre:     guarda con el nombre indicado (ej. ffmpgjpgmp3 cumple.mp4)."
+        echo "  - Con '?':        muestra esta ayuda."
+        echo "----------------------------------------------------------------------------------"
+        echo 'Ej: ffmpeg -loop 1 -i a.jpg -i au.mp3 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -tune stillimage -c:a aac -b:a 192k -pix_fmt yuv420p -shortest salida.mp4'
+        return 0
+    fi
+
+    # Nombre del archivo de salida (por defecto: salida.mp4)
+    local salida="${1:-salida.mp4}"
+
+    # Verifica que existan los archivos de entrada requeridos
+    if [[ ! -f "a.jpg" ]]; then
+        echo "Error: No se encontró 'a.jpg' en el directorio actual." >&2
+        return 1
+    fi
+
+    if [[ ! -f "au.mp3" ]]; then
+        echo "Error: No se encontró 'au.mp3' en el directorio actual." >&2
+        return 1
+    fi
+
+    # Ejecuta FFmpeg combinando imagen fija y audio
+    ffmpeg -y -loop 1 -i "a.jpg" -i "au.mp3" \
+        -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
+        -c:v libx264 -tune stillimage \
+        -c:a aac -b:a 192k \
+        -pix_fmt yuv420p \
+        -shortest "$salida"
+}
