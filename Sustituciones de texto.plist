@@ -754,6 +754,12 @@ Desarrolle un Dashboard Interactivo con Java Web y AngularJS</string>
 	</dict>
 	<dict>
 		<key>phrase</key>
+		<string>ffmpeg -loop 1 -i ____.jpg -i ____.mp3 -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -tune stillimage -c:a aac -b:a 192k -pix_fmt yuv420p -shortest ____.mp4'</string>
+		<key>shortcut</key>
+		<string>ffmm</string>
+	</dict>
+	<dict>
+		<key>phrase</key>
 		<string>AngularJs,Java,JUnit_Spring_Boot,Azure_Pipeline,Vagrant,Docker,SQL,Linux,JenkinsAngularJs,Java,JUnit,Spring_Boot,Azure,Pipeline,Vagrant,Docker,SQL,Linux,Jenkins</string>
 		<key>shortcut</key>
 		<string>ffo</string>
