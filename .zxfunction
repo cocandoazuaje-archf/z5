@@ -4545,9 +4545,10 @@ function ffmpgjpgmp3 {
 #    ffmpeg -i "$1".mp3 -af "silenceremove=start_periods=1:start_duration=0.5:start_threshold=-40dB:detection=peak,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,afade=t=in:st=0:d=0.01,silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-40dB:detection=peak,afade=t=out:st=0:d=0.01" -c:a libmp3lame -q:a 2 prueba_sin_silencio.mp3'
 # }
 
-function ssil {
+function ssil_p {
     if [[ -z "$1" ]]; then
         echo "Uso: ssil archivo.mp3"
+        echo " ej: ffmpeg -i "$1".mp3 -af "silenceremove=start_periods=1:start_duration=0.5:start_threshold=-40dB:detection=peak,aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,afade=t=in:st=0:d=0.01,silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-40dB:detection=peak,afade=t=out:st=0:d=0.01" -c:a libmp3lame -q:a 2 prueba_sin_silencio.mp3'" | pbcopy
         return 1
     fi
 
