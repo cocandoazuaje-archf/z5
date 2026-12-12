@@ -382,10 +382,25 @@ function xgrep {
     fi
 }
 
-# ============================================================
-# COMPARACIÓN (xcompare, xcomparezen)
-# ============================================================
+# ==============================================================================
+# Función: xcompare
+# Descripción: Compara dos cadenas de texto e indica si son iguales o diferentes.
+# ==============================================================================
 function xcompare {
+    # --- 1. Ayuda ---
+    if [ "$1" = "?" ]; then
+        echo "Uso: xcompare <cadena1> <cadena2>"
+        echo "Compara dos cadenas e indica si son iguales o diferentes."
+        return 0
+    fi
+
+    # --- 2. Validación de argumentos ---
+    if [ $# -ne 2 ]; then
+        echo "Error: se requieren exactamente 2 argumentos. Usa: xcompare '?' para ayuda."
+        return 1
+    fi
+
+    # --- 3. Comparación de cadenas ---
     if [ "$1" = "$2" ]; then
         echo "**** Son iguales"
     else
@@ -1322,7 +1337,7 @@ function ffmpgjpgmp3 {
     [[ ! -f "a.jpg" ]] && echo "Error: No se encontró 'a.jpg'." >&2 && return 1
     [[ ! -f "au.mp3" ]] && echo "Error: No se encontró 'au.mp3'." >&2 && return 1
 
-    ffmpeg -y -loop 1 -i "$1.jpg" -i "$2.mp3" \
+    ffmpeg -y -loop 1 -i "a.jpg" -i "au.mp3" \
         -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" \
         -c:v libx264 -tune stillimage \
         -c:a aac -b:a 192k \
